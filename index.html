@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F2623">
+  <title>As Salah App</title>
+  <link rel="icon" href="icon.png?v=18">
+  <link rel="apple-touch-icon" href="icon.png?v=18">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Amiri+Quran&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+  <main class="app">
+
+    <div class="brand"><img src="icon.png?v=18" alt="" width="30" height="30"><p class="app-title">As Salah App</p></div>
+
+    <p class="credit" dir="auto">Developed by ایوا PS</p>
+
+    <header class="top">
+      <div class="row">
+        <select id="country" aria-label="Country"></select>
+        <button id="gear" class="icon-btn" type="button" aria-expanded="false" aria-controls="settings" data-i18n-title="settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+        </button>
+      </div>
+      <div class="row">
+        <select id="city" aria-label="City"></select>
+      </div>
+    </header>
+    <p id="soundHint" class="notice hint" role="status" hidden>Alerts are on. Tap anywhere once to enable sound.</p>
+
+    <div class="notice below note">
+      <p id="noteText" class="clip">Note: Keep As-Salah open and the Free4Talk panel expanded to receive prayer alerts. Audio may not play if the panel is minimized. After reopening or refreshing the app, tap once to enable audio. Alerts may also be missed if your phone screen is locked or the browser is running in the background.</p>
+      <button id="noteMore" type="button" aria-expanded="false" aria-controls="noteText">more</button>
+    </div>
+
+    <section id="search" class="search" hidden>
+      <div class="row">
+        <input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="City name">
+        <button id="closeSearch" class="icon-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <ul id="results"></ul>
+    </section>
+
+    <section id="settings" class="settings" hidden>
+      <label>
+        <span data-i18n="method">Method</span>
+        <select id="method"></select>
+      </label>
+      <label>
+        <span data-i18n="asr">Asr</span>
+        <select id="school">
+          <option value="1" data-i18n="hanafi">Hanafi</option>
+          <option value="0" data-i18n="shafi">Shafi</option>
+        </select>
+      </label>
+      <div class="tests">
+        <button id="testSound" class="chip" type="button" data-i18n="testAdhan">Test adhan</button>
+        <button id="testSound2" class="chip" type="button" data-i18n="testAlarm">Test alarm</button>
+      </div>
+      <label class="switch">
+        <span data-i18n="alert">Alert</span>
+        <input id="notify" type="checkbox" role="switch">
+      </label>
+    </section>
+
+    <button id="qOpen" class="chip q-open" type="button"><img src="quran-icon.png" alt="" width="34" height="34">Group Quran</button>
+    <button id="qAlert" type="button" hidden>⏰ Time is up! Next participant’s turn. (tap to close)</button>
+    <section id="quran" dir="ltr" lang="en" hidden>
+      <div class="q-wrap">
+        <div class="row q-head"><h2><img src="quran-icon.png" alt="" width="40" height="40">Group Quran</h2><button id="qClose" class="icon-btn" type="button" aria-label="Close">×</button></div>
+        <p id="qInfo" role="status"></p>
+        <ol id="qQueue"></ol>
+        <p id="qTimer" class="countdown"><span id="qTime"></span></p>
+        <p id="qTotal"></p>
+        <div class="row">
+          <select id="qDur" aria-label="Time per turn"><option value="180">3 minutes</option><option value="240">4 minutes</option><option value="300">5 minutes</option></select>
+          <button id="qStart" class="chip" type="button">Start Session</button>
+          <button id="qJoin" class="chip" type="button">Rejoin</button>
+          <button id="qBegin" class="chip" type="button">Start</button>
+          <button id="qNext" class="chip" type="button">Next Turn</button>
+          <button id="qLeave" class="chip" type="button">Leave Session</button>
+        </div>
+        <div class="row"><select id="qSurah" aria-label="Surah"></select><select id="qLang" aria-label="Reading language"><option value="both">Arabic + English</option><option value="ar">Arabic only</option></select></div>
+        <div class="row"><button id="qPrev" class="chip" type="button">Previous Ayah</button><button id="qFwd" class="chip" type="button">Next Ayah</button></div>
+        <div id="qText"></div>
+        <p id="qCredit"></p>
+      </div>
+    </section>
+
+    <section class="hero" aria-live="off">
+      <p class="eyebrow" id="nextLabel"></p>
+      <h1 id="nextName">—</h1>
+      <div id="countdown" class="countdown" dir="ltr">--:--:--</div>
+      <p class="at" id="nextAt"></p>
+      <div class="arc" dir="ltr"><svg id="arc" viewBox="0 0 360 132" role="img" aria-label="Day progress"></svg></div>
+    </section>
+
+
+    <ol id="list" class="list"></ol>
+
+    <footer class="foot">
+      <span id="dates"></span>
+      <span id="status"></span>
+    </footer>
+
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toastText"></span>
+      <button id="toastStop" class="stop" type="button" hidden>Stop</button>
+      <button id="toastClose" type="button" aria-label="Close">×</button>
+    </div>
+  </main>
+  <script src="app.js?v=16"></script>
+</body>
+</html>
